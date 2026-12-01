@@ -1,0 +1,12 @@
+# 複製此檔案為 secrets.py 並填入實際連線設定（secrets.py 已列入 .gitignore，不會上傳到 GitHub）
+
+WIFI_SSID = "YOUR_WIFI_SSID"
+WIFI_PASSWORD = "YOUR_WIFI_PASSWORD"
+
+MQTT_BROKER = "mqttgo.io"
+MQTT_PORT = 1883
+MQTT_CLIENT_ID = "MQTTGO-YOUR_ID-box9"
+MQTT_PREFIX = "TTUhome/YOUR_ID/box"
+
+DEVICE_ID = "box9"
+GROUP_ID = "group9"

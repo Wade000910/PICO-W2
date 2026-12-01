@@ -4,3 +4,7 @@ __pycache__/
 .env
 secrets.py
 offline.csv
+dataset.csv
+box_settings.json
+box_cal.json
+box_events.jsonl
