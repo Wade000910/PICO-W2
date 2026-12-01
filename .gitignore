@@ -1,8 +1,6 @@
-# 不要提交的檔案
-.env
-*.key
-secrets.py
-config_private.py
 __pycache__/
-*.pyc
+*.py[cod]
 .DS_Store
+.env
+secrets.py
+offline.csv
