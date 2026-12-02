@@ -92,4 +92,6 @@ python3 midterm_project/test_midterm_box_monitor.py
 ## 儀表板
 MQTT 服務：[mqttgo.vip](https://mqttgo.vip)（免費方案：10 個同時連線、每月 10 GB 流量，私有主題空間為 `/user/{帳號}/#`；加密連線 TLS 8883，無 TCP 1883）。
 
+**公開儀表板（唯讀）：** <https://mqttgo.vip/dashboard/wade0910/a1zstNd5dw3q4LMNfVL8>（只公開顯示用主題；控制主題 `…/cmd` 未公開，所以這個頁面不能遠端解除警報。板子沒開機時資料不會更新。）
+
 在該服務的儀表板建立面板，各自訂閱上表主題：連線狀態（`online`，數值）、動作分類（`class_zh`，文字）、警報等級（`alarm`，半圓 0 至 3）、傾斜角（`tilt`，折線 0 至 180°）、動作強度（`motion`，折線）、超音波距離（`dist`，數值）、搬運次數（`task`，數值）、事件紀錄（`event_zh`，記錄）、解除警報（按鈕，對 `cmd` 送 `ACK`）。
