@@ -523,5 +523,25 @@ class TestAppIntegrationAndMqttOffline(unittest.TestCase):
             shutil.rmtree(tmpdir, ignore_errors=True)
 
 
+class TestMqttLogin(unittest.TestCase):
+    def _app(self, user, password):
+        app = M.BoxMonitorApp.__new__(M.BoxMonitorApp)
+        app.port = 1883
+        app.mqtt_user = user
+        app.mqtt_password = password
+        return app
+
+    def test_login_passed_when_configured(self):
+        kw = self._app("acct", "pw").mqtt_client_kwargs()
+        self.assertEqual(kw["user"], "acct")
+        self.assertEqual(kw["password"], "pw")
+        self.assertEqual(kw["port"], 1883)
+
+    def test_no_login_keys_when_not_configured(self):
+        kw = self._app(None, None).mqtt_client_kwargs()
+        self.assertNotIn("user", kw)
+        self.assertNotIn("password", kw)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

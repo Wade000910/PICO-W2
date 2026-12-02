@@ -1052,6 +1052,8 @@ class BoxMonitorApp:
         self.broker = _cfg("MQTT_BROKER", "mqttgo.io")
         self.port = _cfg("MQTT_PORT", 1883)
         self.client_id = _cfg("MQTT_CLIENT_ID", "MQTTGO-YOUR_ID-box9")
+        self.mqtt_user = _cfg("MQTT_USER", None)
+        self.mqtt_password = _cfg("MQTT_PASSWORD", None)
         self.prefix = _cfg("MQTT_PREFIX", "TTUhome/YOUR_ID/box")
         self.device_id = _cfg("DEVICE_ID", "box9")
         self.group_id = _cfg("GROUP_ID", "group9")
@@ -1454,6 +1456,13 @@ class BoxMonitorApp:
             pass
         self.wlan.connect(self.ssid, self.password)
 
+    def mqtt_client_kwargs(self):
+        kw = {"port": self.port, "keepalive": 60}
+        if self.mqtt_user:
+            kw["user"] = self.mqtt_user
+            kw["password"] = self.mqtt_password or ""
+        return kw
+
     def _connect_mqtt(self):
         if not self.ntp_ok:
             try:
@@ -1463,7 +1472,7 @@ class BoxMonitorApp:
             except Exception:
                 pass
         try:
-            self.client = self.MQTTClient(self.client_id, self.broker, port=self.port, keepalive=60)
+            self.client = self.MQTTClient(self.client_id, self.broker, **self.mqtt_client_kwargs())
             self.client.set_last_will(self.T_ONLINE, b"0", retain=True, qos=0)
             self.client.set_callback(self._mqtt_callback)
             self.client.connect()

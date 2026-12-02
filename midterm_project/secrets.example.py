@@ -5,6 +5,9 @@ WIFI_PASSWORD = "YOUR_WIFI_PASSWORD"
 
 MQTT_BROKER = "mqttgo.io"
 MQTT_PORT = 1883
+# 伺服器需要帳號密碼時才填；沒有就留 None
+MQTT_USER = None
+MQTT_PASSWORD = None
 MQTT_CLIENT_ID = "MQTTGO-YOUR_ID-box9"
 MQTT_PREFIX = "TTUhome/YOUR_ID/box"
 
