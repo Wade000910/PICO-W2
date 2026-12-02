@@ -542,6 +542,17 @@ class TestMqttLogin(unittest.TestCase):
         self.assertEqual(kw["ssl_params"], {"server_hostname": "broker.example"})
         self.assertEqual(kw["port"], 8883)
 
+    def test_ussl_alias_registered_for_new_micropython(self):
+        saved = sys.modules.pop("ussl", None)
+        try:
+            M._ensure_ussl()
+            import ssl
+            self.assertIs(sys.modules["ussl"], ssl)
+        finally:
+            sys.modules.pop("ussl", None)
+            if saved is not None:
+                sys.modules["ussl"] = saved
+
     def test_no_ssl_keys_by_default(self):
         kw = self._app(None, None).mqtt_client_kwargs()
         self.assertNotIn("ssl", kw)
@@ -557,6 +568,36 @@ class TestMqttLogin(unittest.TestCase):
         kw = self._app(None, None).mqtt_client_kwargs()
         self.assertNotIn("user", kw)
         self.assertNotIn("password", kw)
+
+
+class TestStatusBlock(unittest.TestCase):
+    def _block(self, **over):
+        args = dict(wifi=True, mqtt=True, broker="b.example", queue=0, state="REST",
+                    tilt=0.1, motion=0.4, dist=7.9, amag=1.04, hz=49.0, skip=3,
+                    task=2, alarm=None, ts="15:35:09")
+        args.update(over)
+        return M.format_status_block(**args)
+
+    def test_connection_section_comes_before_data(self):
+        text = self._block()
+        self.assertLess(text.index("連線狀態"), text.index("偵測數據"))
+        self.assertLess(text.index("Wi-Fi"), text.index("傾斜角"))
+
+    def test_each_reading_on_its_own_line(self):
+        lines = self._block().split("\n")
+        for key in ("狀態", "傾斜角", "動作強度", "距離", "加速度", "取樣率", "搬運次數", "警報"):
+            self.assertEqual(sum(1 for l in lines if l.startswith(key)), 1, key)
+
+    def test_offline_shows_queue_and_missing_values(self):
+        text = self._block(mqtt=False, queue=6, dist=None, alarm="ALARM")
+        self.assertIn("離線", text)
+        self.assertIn("暫存 6 筆", text)
+        self.assertIn("距離　　：無", text)
+        self.assertIn("ALARM", text)
+
+    def test_state_has_chinese_name(self):
+        self.assertIn("靜止", self._block(state="REST"))
+        self.assertIn("搬運", self._block(state="CARRY"))
 
 
 if __name__ == "__main__":

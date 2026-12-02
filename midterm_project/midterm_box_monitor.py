@@ -17,6 +17,7 @@ import json
 import math
 import os
 import struct
+import sys
 import time
 
 try:
@@ -47,6 +48,50 @@ except ImportError:
 
 def _cfg(name, default):
     return getattr(SEC, name, default) if SEC is not None else default
+
+
+def _ensure_ussl():
+    """新版 MicroPython 把 ussl 併入 ssl；老師的 simple.py 仍 import ussl，這裡補一個別名。"""
+    if "ussl" in sys.modules:
+        return
+    try:
+        import ussl  # noqa: F401
+    except ImportError:
+        import ssl
+        sys.modules["ussl"] = ssl
+
+
+_STATE_ZH = {
+    "WAIT": "等待校準", "REST": "靜止", "LIFT": "抬起", "CARRY": "搬運", "PLACE": "放下",
+    "SLIDE": "滑動", "HOLD": "保持", "TILT_WARN": "傾斜警告", "ALARM": "警報",
+    "CRITICAL": "嚴重警報", "FAULT": "感測器故障",
+}
+
+
+def format_status_block(wifi, mqtt, broker, queue, state, tilt, motion, dist, amag,
+                        hz, skip, task, alarm, ts):
+    """先列連線狀態，再一行一項列出偵測數據。"""
+    if mqtt:
+        mqtt_text = "已連線（{}）".format(broker)
+    elif queue:
+        mqtt_text = "離線，暫存 {} 筆待補傳".format(queue)
+    else:
+        mqtt_text = "離線"
+    lines = [
+        "──── 連線狀態 [{}] ────".format(ts),
+        "Wi-Fi　：{}".format("已連線" if wifi else "未連線"),
+        "MQTT 　：{}".format(mqtt_text),
+        "──── 偵測數據 ────",
+        "狀態　　：{}（{}）".format(_STATE_ZH.get(state, state), state),
+        "傾斜角　：{:.1f} 度".format(tilt),
+        "動作強度：{:.1f} 度/秒".format(motion),
+        "距離　　：{}".format("無" if dist is None else "{:.1f} 公分".format(dist)),
+        "加速度　：{:.2f} g".format(amag),
+        "取樣率　：{:.0f} Hz（累計漏取樣 {}）".format(hz, skip),
+        "搬運次數：{}".format(task),
+        "警報　　：{}".format(alarm if alarm else "無"),
+    ]
+    return "\n".join(lines)
 
 
 # ---- 時間工具（同時相容 MicroPython ticks_ms 與 CPython 模擬測試）----
@@ -1475,6 +1520,8 @@ class BoxMonitorApp:
                 self.ntp_ok = True
             except Exception:
                 pass
+        if self.mqtt_ssl:
+            _ensure_ussl()
         try:
             self.client = self.MQTTClient(self.client_id, self.broker, **self.mqtt_client_kwargs())
             self.client.set_last_will(self.T_ONLINE, b"0", retain=True, qos=0)
@@ -1681,11 +1728,10 @@ class BoxMonitorApp:
                         elapsed = ticks_diff(now, period_start)
                         self.last_hz = self.engine.period_samples * 1000.0 / elapsed if elapsed > 0 else 0.0
                         e = self.engine
-                        print("[{}] {:<8} ph={:<5} tilt={:5.1f}(acc={:5.1f}) |a|={:.2f} | "
-                              "{:.0f}Hz skip={} sat={} oled={}ms | task={} q={}".format(
-                                  self._ts(), e.state, e.phase, e.cur_tilt, e.cur_acc_tilt,
-                                  e.cur_amag, self.last_hz, e.cnt["skip"], e.cnt["sat"],
-                                  self.oled_cost_ms, e.cnt["task"], self.event_queue))
+                        print(format_status_block(
+                            self.wlan.isconnected(), self.online, self.broker, self.event_queue,
+                            e.state, e.cur_tilt, e.gyro_f, e.cur_dist, e.cur_amag,
+                            self.last_hz, e.cnt["skip"], e.cnt["task"], e.alarm_level, self._ts()) + "\n")
                         e.peak_acc = e.peak_gyro = e.peak_amag = 0.0
                         e.period_samples = 0
                         period_start = now
