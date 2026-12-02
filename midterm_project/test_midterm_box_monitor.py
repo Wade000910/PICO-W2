@@ -638,5 +638,66 @@ class TestChineseDashboardText(unittest.TestCase):
         self.assertIn("MYSTERY", M.event_zh({"ev": "MYSTERY", "time": "t", "lvl": "INFO"}))
 
 
+class TestWifiStuckRecovery(unittest.TestCase):
+    class _FakeWlan:
+        def __init__(self, status):
+            self._status = status
+            self.calls = []
+
+        def status(self):
+            return self._status
+
+        def active(self, v):
+            self.calls.append(("active", v))
+
+        def disconnect(self):
+            self.calls.append(("disconnect",))
+
+        def connect(self, ssid, pw):
+            self.calls.append(("connect",))
+
+    def _app(self, status, tried_ms):
+        app = M.BoxMonitorApp.__new__(M.BoxMonitorApp)
+        app.network = types.SimpleNamespace(STAT_CONNECTING=1)
+        app.wlan = self._FakeWlan(status)
+        app.ssid = "s"
+        app.password = "p"
+        app.wifi_try_ms = tried_ms
+        return app
+
+    def setUp(self):
+        self._orig_ticks = M.ticks_ms
+        M.ticks_ms = lambda: 100000
+
+    def tearDown(self):
+        M.ticks_ms = self._orig_ticks
+
+    def test_wifi_stuck_only_when_connecting_too_long(self):
+        self.assertTrue(M.wifi_stuck(True, 0, M.WIFI_STUCK_MS))
+        self.assertFalse(M.wifi_stuck(True, 0, M.WIFI_STUCK_MS - 1))
+        self.assertFalse(M.wifi_stuck(False, 0, M.WIFI_STUCK_MS * 5))
+
+    def test_connecting_but_not_stuck_does_nothing(self):
+        app = self._app(1, 100000 - 1000)
+        app._connect_wifi()
+        self.assertEqual(app.wlan.calls, [])
+
+    def test_connecting_and_stuck_resets_wifi_then_reconnects(self):
+        app = self._app(1, 100000 - M.WIFI_STUCK_MS)
+        app._connect_wifi()
+        names = [c[0] for c in app.wlan.calls]
+        self.assertIn("connect", names)
+        self.assertEqual([c for c in app.wlan.calls if c[0] == "active"],
+                         [("active", False), ("active", True)])
+        self.assertLess(names.index("active"), names.index("connect"))
+        self.assertEqual(app.wifi_try_ms, 100000)
+
+    def test_not_connecting_just_connects_and_records_time(self):
+        app = self._app(0, None)
+        app._connect_wifi()
+        self.assertIn(("connect",), app.wlan.calls)
+        self.assertEqual(app.wifi_try_ms, 100000)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

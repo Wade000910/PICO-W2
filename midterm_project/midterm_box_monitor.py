@@ -105,6 +105,14 @@ def event_zh(data):
     return "{} {}{}".format(data.get("time", ""), _LVL_ZH.get(data.get("lvl"), ""), text)
 
 
+def wifi_stuck(connecting, tried_ms, now_ms, timeout_ms=None):
+    """Wi-Fi 一直在「連線中」超過時限就算卡住（熱點斷線再開後，晶片可能永遠停在連線中）。"""
+    if not connecting or tried_ms is None:
+        return False
+    limit = WIFI_STUCK_MS if timeout_ms is None else timeout_ms
+    return ticks_diff(now_ms, tried_ms) >= limit
+
+
 def format_status_block(wifi, mqtt, broker, queue, state, tilt, motion, dist, amag,
                         hz, skip, task, alarm, ts):
     """先列連線狀態，再一行一項列出偵測數據。"""
@@ -175,6 +183,7 @@ CAL_GYRO_MAX = 15.0        # 校正期間角速度上限 (dps)
 LONG_PRESS_MS = 2000       # START 長按 2 秒觸發校正
 POT_MIN, POT_MAX = 15, 60  # 旋鈕預覽傾斜門檻範圍
 WIFI_RETRY_MS = 10000
+WIFI_STUCK_MS = 20000      # Wi-Fi 一直處於「連線中」超過 20 秒視為卡住，重啟 Wi-Fi 晶片
 MQTT_RETRY_MS = 3000
 CHECK_MSG_MS = 50
 OLED_MS = 500
@@ -1174,6 +1183,7 @@ class BoxMonitorApp:
             except OSError as e:
                 print("OLED 初始化失敗：", e)
 
+        self.wifi_try_ms = None
         self.wlan = network.WLAN(network.STA_IF)
         self.wlan.active(True)
 
@@ -1536,12 +1546,24 @@ class BoxMonitorApp:
             print("指令處理錯誤：", e)
 
     def _connect_wifi(self):
-        if self.wlan.status() == self.network.STAT_CONNECTING:
-            return
-        try:
-            self.wlan.disconnect()
-        except Exception:
-            pass
+        now = ticks_ms()
+        connecting = self.wlan.status() == self.network.STAT_CONNECTING
+        if connecting:
+            if not wifi_stuck(True, self.wifi_try_ms, now):
+                return
+            # 卡在連線中太久：重啟 Wi-Fi 晶片再重連
+            try:
+                self.wlan.active(False)
+                sleep_ms(200)
+                self.wlan.active(True)
+            except Exception:
+                pass
+        else:
+            try:
+                self.wlan.disconnect()
+            except Exception:
+                pass
+        self.wifi_try_ms = now
         self.wlan.connect(self.ssid, self.password)
 
     def mqtt_client_kwargs(self):
