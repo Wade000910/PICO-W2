@@ -1,0 +1,423 @@
+=================================================
+期中專題（進階版）：物料搬運狀態監測與事件分級回報
+=================================================
+[EVENT] {"lat_ms": 0, "seq": 1, "time": "09:54:25", "up_s": 10649, "lvl": "INFO", "phase": "REST", "state": "WAIT", "g0": [-0.04, -0.015, 0.999], "base_dist_cm": 7.9, "ev": "CAL_OK", "dev": "box9", "source": "BOOT_CACHE", "group": "group9"}
+[EVENT] {"time": "09:54:25", "frm": "WAIT", "ev": "STATE", "to": "REST", "up_s": 10649, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "REST", "lvl": "INFO", "seq": 2, "phase": "REST"}
+──── 連線狀態 [09:54:26] ────
+Wi-Fi　：未連線
+MQTT 　：離線，暫存 2 筆待補傳
+──── 偵測數據 ────
+狀態　　：靜止（REST）
+傾斜角　：2.6 度
+動作強度：0.1 度/秒
+距離　　：無
+加速度　：1.04 g
+取樣率　：51 Hz（累計漏取樣 0）
+搬運次數：0
+警報　　：無
+
+──── 連線狀態 [09:54:27] ────
+Wi-Fi　：未連線
+MQTT 　：離線，暫存 2 筆待補傳
+──── 偵測數據 ────
+狀態　　：靜止（REST）
+傾斜角　：2.6 度
+動作強度：0.1 度/秒
+距離　　：無
+加速度　：1.04 g
+取樣率　：50 Hz（累計漏取樣 0）
+搬運次數：0
+警報　　：無
+
+[EVENT] {"time": "17:54:29", "count": 2, "ev": "OFFLINE_FLUSH", "up_s": 10653, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "REST", "lvl": "INFO", "seq": 3, "phase": "REST"}
+[EVENT] {"time": "17:54:29", "lat_ms": 0, "ev": "NET_ONLINE", "up_s": 10653, "seq": 4, "dev": "box9", "group": "group9", "state": "REST", "phase": "REST", "lvl": "INFO"}
+──── 連線狀態 [17:54:29] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：靜止（REST）
+傾斜角　：2.6 度
+動作強度：0.1 度/秒
+距離　　：無
+加速度　：1.04 g
+取樣率　：23 Hz（累計漏取樣 0）
+搬運次數：0
+警報　　：無
+
+──── 連線狀態 [17:54:30] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：靜止（REST）
+傾斜角　：2.6 度
+動作強度：0.1 度/秒
+距離　　：無
+加速度　：1.04 g
+取樣率　：48 Hz（累計漏取樣 1）
+搬運次數：0
+警報　　：無
+
+──── 連線狀態 [17:54:31] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：靜止（REST）
+傾斜角　：2.6 度
+動作強度：0.1 度/秒
+距離　　：無
+加速度　：1.04 g
+取樣率　：49 Hz（累計漏取樣 2）
+搬運次數：0
+警報　　：無
+
+──── 連線狀態 [17:54:32] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：靜止（REST）
+傾斜角　：2.6 度
+動作強度：0.1 度/秒
+距離　　：無
+加速度　：1.04 g
+取樣率　：49 Hz（累計漏取樣 3）
+搬運次數：0
+警報　　：無
+
+──── 連線狀態 [17:54:33] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：靜止（REST）
+傾斜角　：2.6 度
+動作強度：0.1 度/秒
+距離　　：無
+加速度　：1.04 g
+取樣率　：47 Hz（累計漏取樣 5）
+搬運次數：0
+警報　　：無
+
+──── 連線狀態 [17:54:34] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：靜止（REST）
+傾斜角　：2.6 度
+動作強度：0.1 度/秒
+距離　　：無
+加速度　：1.04 g
+取樣率　：49 Hz（累計漏取樣 6）
+搬運次數：0
+警報　　：無
+
+──── 連線狀態 [17:54:35] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：靜止（REST）
+傾斜角　：2.6 度
+動作強度：0.1 度/秒
+距離　　：無
+加速度　：1.04 g
+取樣率　：49 Hz（累計漏取樣 7）
+搬運次數：0
+警報　　：無
+
+[EVENT] {"time": "17:54:36", "frm": "REST", "ev": "STATE", "to": "LIFT", "up_s": 10660, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "LIFT", "lvl": "INFO", "seq": 5, "phase": "LIFT"}
+[EVENT] {"time": "17:54:36", "tilt": 32.2, "ev": "TILT_WARN", "up_s": 10660, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "LIFT", "lvl": "WARN", "seq": 6, "phase": "LIFT"}
+[EVENT] {"time": "17:54:36", "frm": "LIFT", "ev": "STATE", "to": "TILT_WARN", "up_s": 10660, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "TILT_WARN", "lvl": "INFO", "seq": 7, "phase": "LIFT"}
+[EVENT] {"time": "17:54:36", "tilt": 23.9, "ev": "TILT_SHORT", "dur_ms": 301, "up_s": 10660, "lat_ms": 301, "dev": "box9", "group": "group9", "state": "TILT_WARN", "lvl": "WARN", "seq": 8, "phase": "LIFT"}
+[EVENT] {"time": "17:54:36", "frm": "TILT_WARN", "ev": "STATE", "to": "LIFT", "up_s": 10660, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "LIFT", "lvl": "INFO", "seq": 9, "phase": "LIFT"}
+[EVENT] {"time": "17:54:37", "move": 1, "ev": "PICK_UP", "up_s": 10661, "lat_ms": 1133, "dev": "box9", "group": "group9", "state": "LIFT", "lvl": "INFO", "seq": 10, "phase": "CARRY"}
+[EVENT] {"time": "17:54:37", "frm": "LIFT", "ev": "STATE", "to": "CARRY", "up_s": 10661, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "CARRY", "lvl": "INFO", "seq": 11, "phase": "CARRY"}
+──── 連線狀態 [17:54:37] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：搬運（CARRY）
+傾斜角　：23.1 度
+動作強度：63.4 度/秒
+距離　　：58.0 公分
+加速度　：1.04 g
+取樣率　：31 Hz（累計漏取樣 37）
+搬運次數：0
+警報　　：無
+
+[EVENT] {"time": "17:54:38", "dist": 37.9, "ev": "HOLD", "up_s": 10661, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "CARRY", "lvl": "INFO", "seq": 12, "phase": "HOLD"}
+[EVENT] {"time": "17:54:38", "frm": "CARRY", "ev": "STATE", "to": "HOLD", "up_s": 10661, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "HOLD", "lvl": "INFO", "seq": 13, "phase": "HOLD"}
+──── 連線狀態 [17:54:38] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：保持（HOLD）
+傾斜角　：7.7 度
+動作強度：0.1 度/秒
+距離　　：37.9 公分
+加速度　：1.04 g
+取樣率　：34 Hz（累計漏取樣 52）
+搬運次數：0
+警報　　：無
+
+──── 連線狀態 [17:54:39] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：保持（HOLD）
+傾斜角　：3.3 度
+動作強度：0.1 度/秒
+距離　　：37.5 公分
+加速度　：1.04 g
+取樣率　：49 Hz（累計漏取樣 53）
+搬運次數：0
+警報　　：無
+
+──── 連線狀態 [17:54:40] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：保持（HOLD）
+傾斜角　：2.7 度
+動作強度：0.1 度/秒
+距離　　：37.9 公分
+加速度　：1.04 g
+取樣率　：47 Hz（累計漏取樣 55）
+搬運次數：0
+警報　　：無
+
+[EVENT] {"time": "17:54:40", "frm": "HOLD", "ev": "STATE", "to": "CARRY", "up_s": 10664, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "CARRY", "lvl": "INFO", "seq": 14, "phase": "CARRY"}
+[EVENT] {"time": "17:54:40", "tilt": 34.5, "ev": "TILT_WARN", "up_s": 10664, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "CARRY", "lvl": "WARN", "seq": 15, "phase": "CARRY"}
+[EVENT] {"time": "17:54:40", "frm": "CARRY", "ev": "STATE", "to": "TILT_WARN", "up_s": 10664, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "TILT_WARN", "lvl": "INFO", "seq": 16, "phase": "CARRY"}
+[EVENT] {"time": "17:54:41", "tilt": 20.2, "ev": "TILT_SHORT", "dur_ms": 325, "up_s": 10664, "lat_ms": 325, "dev": "box9", "group": "group9", "state": "TILT_WARN", "lvl": "WARN", "seq": 17, "phase": "CARRY"}
+[EVENT] {"time": "17:54:41", "frm": "TILT_WARN", "ev": "STATE", "to": "CARRY", "up_s": 10665, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "CARRY", "lvl": "INFO", "seq": 18, "phase": "CARRY"}
+──── 連線狀態 [17:54:41] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：搬運（CARRY）
+傾斜角　：19.5 度
+動作強度：151.8 度/秒
+距離　　：50.9 公分
+加速度　：1.03 g
+取樣率　：32 Hz（累計漏取樣 76）
+搬運次數：0
+警報　　：無
+
+[EVENT] {"time": "17:54:42", "dist": 46.1, "ev": "HOLD", "up_s": 10665, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "CARRY", "lvl": "INFO", "seq": 19, "phase": "HOLD"}
+[EVENT] {"time": "17:54:42", "frm": "CARRY", "ev": "STATE", "to": "HOLD", "up_s": 10665, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "HOLD", "lvl": "INFO", "seq": 20, "phase": "HOLD"}
+──── 連線狀態 [17:54:42] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：保持（HOLD）
+傾斜角　：5.1 度
+動作強度：0.1 度/秒
+距離　　：50.1 公分
+加速度　：1.04 g
+取樣率　：47 Hz（累計漏取樣 78）
+搬運次數：0
+警報　　：無
+
+──── 連線狀態 [17:54:43] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：保持（HOLD）
+傾斜角　：2.9 度
+動作強度：0.1 度/秒
+距離　　：50.9 公分
+加速度　：1.04 g
+取樣率　：49 Hz（累計漏取樣 79）
+搬運次數：0
+警報　　：無
+
+[EVENT] {"time": "17:54:44", "frm": "HOLD", "ev": "STATE", "to": "CARRY", "up_s": 10668, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "CARRY", "lvl": "INFO", "seq": 21, "phase": "CARRY"}
+[EVENT] {"time": "17:54:44", "tilt": 30.8, "ev": "TILT_WARN", "up_s": 10668, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "CARRY", "lvl": "WARN", "seq": 22, "phase": "CARRY"}
+[EVENT] {"time": "17:54:44", "frm": "CARRY", "ev": "STATE", "to": "TILT_WARN", "up_s": 10668, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "TILT_WARN", "lvl": "INFO", "seq": 23, "phase": "CARRY"}
+──── 連線狀態 [17:54:44] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：傾斜警告（TILT_WARN）
+傾斜角　：34.0 度
+動作強度：81.7 度/秒
+距離　　：58.0 公分
+加速度　：1.13 g
+取樣率　：48 Hz（累計漏取樣 80）
+搬運次數：0
+警報　　：無
+
+[EVENT] {"time": "17:54:44", "tilt": 23.5, "ev": "TILT_SHORT", "dur_ms": 232, "up_s": 10668, "lat_ms": 232, "dev": "box9", "group": "group9", "state": "TILT_WARN", "lvl": "WARN", "seq": 24, "phase": "CARRY"}
+[EVENT] {"time": "17:54:45", "frm": "TILT_WARN", "ev": "STATE", "to": "CARRY", "up_s": 10669, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "CARRY", "lvl": "INFO", "seq": 25, "phase": "CARRY"}
+──── 連線狀態 [17:54:45] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：搬運（CARRY）
+傾斜角　：16.6 度
+動作強度：2.2 度/秒
+距離　　：58.0 公分
+加速度　：1.04 g
+取樣率　：14 Hz（累計漏取樣 114）
+搬運次數：0
+警報　　：無
+
+[EVENT] {"time": "17:54:45", "dist": 58.0, "ev": "HOLD", "up_s": 10669, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "CARRY", "lvl": "INFO", "seq": 26, "phase": "HOLD"}
+[EVENT] {"time": "17:54:45", "frm": "CARRY", "ev": "STATE", "to": "HOLD", "up_s": 10669, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "HOLD", "lvl": "INFO", "seq": 27, "phase": "HOLD"}
+──── 連線狀態 [17:54:46] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：保持（HOLD）
+傾斜角　：4.4 度
+動作強度：0.1 度/秒
+距離　　：58.0 公分
+加速度　：1.04 g
+取樣率　：50 Hz（累計漏取樣 114）
+搬運次數：0
+警報　　：無
+
+──── 連線狀態 [17:54:47] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：保持（HOLD）
+傾斜角　：3.1 度
+動作強度：0.1 度/秒
+距離　　：58.0 公分
+加速度　：1.04 g
+取樣率　：31 Hz（累計漏取樣 132）
+搬運次數：0
+警報　　：無
+
+[EVENT] {"time": "17:54:47", "frm": "HOLD", "ev": "STATE", "to": "CARRY", "up_s": 10671, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "CARRY", "lvl": "INFO", "seq": 28, "phase": "CARRY"}
+[EVENT] {"time": "17:54:49", "dist": 58.0, "ev": "HOLD", "up_s": 10673, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "CARRY", "lvl": "INFO", "seq": 29, "phase": "HOLD"}
+[EVENT] {"time": "17:54:54", "frm": "CARRY", "ev": "STATE", "to": "HOLD", "up_s": 10677, "lat_ms": 0, "dev": "box9", "group": "group9", "state": "HOLD", "lvl": "INFO", "seq": 30, "phase": "HOLD"}
+──── 連線狀態 [17:54:54] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：保持（HOLD）
+傾斜角　：2.9 度
+動作強度：6.8 度/秒
+距離　　：58.0 公分
+加速度　：1.03 g
+取樣率　：9 Hz（累計漏取樣 205）
+搬運次數：0
+警報　　：無
+
+──── 連線狀態 [17:54:54] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：保持（HOLD）
+傾斜角　：2.9 度
+動作強度：4.8 度/秒
+距離　　：58.0 公分
+加速度　：1.04 g
+取樣率　：0 Hz（累計漏取樣 443）
+搬運次數：0
+警報　　：無
+
+──── 連線狀態 [17:54:55] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：保持（HOLD）
+傾斜角　：2.7 度
+動作強度：0.1 度/秒
+距離　　：36.6 公分
+加速度　：1.03 g
+取樣率　：47 Hz（累計漏取樣 445）
+搬運次數：0
+警報　　：無
+
+──── 連線狀態 [17:54:56] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：保持（HOLD）
+傾斜角　：2.6 度
+動作強度：0.1 度/秒
+距離　　：36.6 公分
+加速度　：1.04 g
+取樣率　：47 Hz（累計漏取樣 447）
+搬運次數：0
+警報　　：無
+
+──── 連線狀態 [17:54:57] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：保持（HOLD）
+傾斜角　：2.6 度
+動作強度：0.1 度/秒
+距離　　：36.6 公分
+加速度　：1.04 g
+取樣率　：41 Hz（累計漏取樣 455）
+搬運次數：0
+警報　　：無
+
+──── 連線狀態 [17:54:58] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：保持（HOLD）
+傾斜角　：2.7 度
+動作強度：0.1 度/秒
+距離　　：36.6 公分
+加速度　：1.04 g
+取樣率　：49 Hz（累計漏取樣 456）
+搬運次數：0
+警報　　：無
+
+──── 連線狀態 [17:54:59] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：保持（HOLD）
+傾斜角　：2.6 度
+動作強度：0.1 度/秒
+距離　　：36.6 公分
+加速度　：1.04 g
+取樣率　：47 Hz（累計漏取樣 458）
+搬運次數：0
+警報　　：無
+
+──── 連線狀態 [17:55:00] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：保持（HOLD）
+傾斜角　：2.6 度
+動作強度：0.1 度/秒
+距離　　：37.0 公分
+加速度　：1.05 g
+取樣率　：49 Hz（累計漏取樣 459）
+搬運次數：0
+警報　　：無
+
+──── 連線狀態 [17:55:01] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：保持（HOLD）
+傾斜角　：2.6 度
+動作強度：0.1 度/秒
+距離　　：37.0 公分
+加速度　：1.04 g
+取樣率　：47 Hz（累計漏取樣 461）
+搬運次數：0
+警報　　：無
+
+──── 連線狀態 [17:55:02] ────
+Wi-Fi　：已連線
+MQTT 　：已連線（mqttgo.vip）
+──── 偵測數據 ────
+狀態　　：保持（HOLD）
+傾斜角　：2.6 度
+動作強度：0.1 度/秒
+距離　　：36.6 公分
+加速度　：1.03 g
+取樣率　：49 Hz（累計漏取樣 462）
+搬運次數：0
+警報　　：無
+
