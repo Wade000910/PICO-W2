@@ -1052,6 +1052,7 @@ class BoxMonitorApp:
         self.broker = _cfg("MQTT_BROKER", "mqttgo.io")
         self.port = _cfg("MQTT_PORT", 1883)
         self.client_id = _cfg("MQTT_CLIENT_ID", "MQTTGO-YOUR_ID-box9")
+        self.mqtt_ssl = _cfg("MQTT_SSL", False)
         self.mqtt_user = _cfg("MQTT_USER", None)
         self.mqtt_password = _cfg("MQTT_PASSWORD", None)
         self.prefix = _cfg("MQTT_PREFIX", "TTUhome/YOUR_ID/box")
@@ -1458,6 +1459,9 @@ class BoxMonitorApp:
 
     def mqtt_client_kwargs(self):
         kw = {"port": self.port, "keepalive": 60}
+        if self.mqtt_ssl:
+            kw["ssl"] = True
+            kw["ssl_params"] = {"server_hostname": self.broker}
         if self.mqtt_user:
             kw["user"] = self.mqtt_user
             kw["password"] = self.mqtt_password or ""

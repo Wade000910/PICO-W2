@@ -529,7 +529,23 @@ class TestMqttLogin(unittest.TestCase):
         app.port = 1883
         app.mqtt_user = user
         app.mqtt_password = password
+        app.broker = "broker.example"
+        app.mqtt_ssl = False
         return app
+
+    def test_tls_enabled_sets_ssl_and_hostname(self):
+        app = self._app(None, None)
+        app.mqtt_ssl = True
+        app.port = 8883
+        kw = app.mqtt_client_kwargs()
+        self.assertTrue(kw["ssl"])
+        self.assertEqual(kw["ssl_params"], {"server_hostname": "broker.example"})
+        self.assertEqual(kw["port"], 8883)
+
+    def test_no_ssl_keys_by_default(self):
+        kw = self._app(None, None).mqtt_client_kwargs()
+        self.assertNotIn("ssl", kw)
+        self.assertNotIn("ssl_params", kw)
 
     def test_login_passed_when_configured(self):
         kw = self._app("acct", "pw").mqtt_client_kwargs()

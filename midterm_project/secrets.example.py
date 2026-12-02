@@ -6,6 +6,8 @@ WIFI_PASSWORD = "YOUR_WIFI_PASSWORD"
 MQTT_BROKER = "mqttgo.io"
 MQTT_PORT = 1883
 # 伺服器需要帳號密碼時才填；沒有就留 None
+# 伺服器只開 TLS（例如 8883）時設 MQTT_SSL = True 並把 MQTT_PORT 改成 8883
+MQTT_SSL = False
 MQTT_USER = None
 MQTT_PASSWORD = None
 MQTT_CLIENT_ID = "MQTTGO-YOUR_ID-box9"
