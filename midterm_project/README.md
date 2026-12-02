@@ -90,4 +90,6 @@ python3 midterm_project/test_midterm_box_monitor.py
 4. 新版 MicroPython 已將 `ussl` 併入 `ssl`；程式啟用 TLS 時會自動補上別名，讓既有的 `simple.py` 可用。
 
 ## 儀表板
-在 MQTT 服務的儀表板建立面板，各自訂閱上表主題：連線狀態（`online`，數值）、動作分類（`class_zh`，文字）、警報等級（`alarm`，半圓 0 至 3）、傾斜角（`tilt`，折線 0 至 180°）、動作強度（`motion`，折線）、超音波距離（`dist`，數值）、搬運次數（`task`，數值）、事件紀錄（`event_zh`，記錄）、解除警報（按鈕，對 `cmd` 送 `ACK`）。
+MQTT 服務：[mqttgo.vip](https://mqttgo.vip)（免費方案：10 個同時連線、每月 10 GB 流量，私有主題空間為 `/user/{帳號}/#`；加密連線 TLS 8883，無 TCP 1883）。
+
+在該服務的儀表板建立面板，各自訂閱上表主題：連線狀態（`online`，數值）、動作分類（`class_zh`，文字）、警報等級（`alarm`，半圓 0 至 3）、傾斜角（`tilt`，折線 0 至 180°）、動作強度（`motion`，折線）、超音波距離（`dist`，數值）、搬運次數（`task`，數值）、事件紀錄（`event_zh`，記錄）、解除警報（按鈕，對 `cmd` 送 `ACK`）。
