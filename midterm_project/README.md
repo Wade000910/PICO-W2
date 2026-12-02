@@ -2,12 +2,46 @@
 
 本資料夾為 **Raspberry Pi Pico 2 W** 進階版期中專題實作，**完全獨立於根目錄原本的基礎程式（原檔未修改）**。
 
+放在箱子上的小盒子：用 MPU6050 慣性感測器與 HC-SR04 超音波感測器判斷箱子「被怎麼搬」，異常時分級警報，並用 MQTT 回報到儀表板。
+
 ## 檔案說明
 | 檔案 | 用途 |
 | --- | --- |
-| [`midterm_box_monitor.py`](midterm_box_monitor.py) | 單一主程式（內建感測、互補濾波、5 階段狀態機、4 級事件分級、AI 11 特徵與 MQTT） |
-| [`secrets.example.py`](secrets.example.py) | Wi-Fi 與 MQTT 設定範本（實機使用時複製為 `secrets.py` 上傳至 Pico） |
-| [`test_midterm_box_monitor.py`](test_midterm_box_monitor.py) | 電腦端模擬與單元測試套件（14 項測試，涵蓋 3 分鐘連續操作與異常模擬） |
+| [`midterm_box_monitor.py`](midterm_box_monitor.py) | 單一主程式（感測、互補濾波、5 階段狀態機、4 級事件分級、規則式 11 特徵分類、MQTT） |
+| [`secrets.example.py`](secrets.example.py) | Wi-Fi 與 MQTT 設定範本（實機使用時複製為 `secrets.py` 上傳至 Pico，`secrets.py` 不進 GitHub） |
+| [`test_midterm_box_monitor.py`](test_midterm_box_monitor.py) | 電腦端模擬與單元測試（30 項，用假資料驗證邏輯） |
+
+---
+
+## 功能
+| 功能 | 說明 |
+| --- | --- |
+| 搬運流程判斷 | 靜止 → 抬起 → 搬運 → 放下 → 靜止，另有滑動、保持離地 |
+| 異常偵測與分級 | 傾斜警告／警報、自由落體與落地撞擊、翻覆（超過 120°）、感測器故障；分一般、警告、警報、嚴重四級 |
+| 解除警報 | 警報要在靜止並擺正後才能解除；可用按鈕或 MQTT 指令 `ACK` |
+| 規則式動作分類 | 每 1 秒取 11 個特徵，用門檻規則分成 still／carry／shake／tilt／impact／drop（**不是機器學習模型**） |
+| 資料錄製 | 指令 `REC <label>` 把特徵寫入 `dataset.csv`，供之後訓練使用 |
+| MQTT 回報 | 加密連線（TLS）、遺囑訊息（斷線時 `online=0`）、事件序號 |
+| 斷線暫存補傳 | 斷線期間事件存入 `box_events.jsonl`，連線後補傳 |
+| 本機顯示 | 序列埠輸出（先連線狀態、再逐項數據）、OLED、LED |
+
+## 按鈕
+- **START（GPIO14）短按**：有警報時 = 解除警報；沒有警報時 = 依旋鈕設定傾斜門檻。
+- **START（GPIO14）長按**：重新校準（請讓板子靜止水平放置）。
+- **STOP（GPIO13）**：解除警報（程式支援；本組硬體上這一顆按鈕未測通，改用 START 短按）。
+
+## MQTT 主題
+前綴由 `secrets.py` 的 `MQTT_PREFIX` 決定，例如 `/user/YOUR_ACCOUNT/box`。
+
+| 主題 | 內容 |
+| --- | --- |
+| `…/state` | 完整狀態（JSON） |
+| `…/tilt`、`…/motion`、`…/dist` | 傾斜角（度）、動作強度（度/秒）、距離（公分，讀不到為 -1） |
+| `…/alarm`、`…/task` | 警報等級（0／2／3）、完成的搬運次數 |
+| `…/class`、`…/class_zh` | 動作分類（英文 JSON／中文文字） |
+| `…/event`、`…/event_zh` | 事件（JSON／中文一行文字） |
+| `…/online` | 在線 1、離線 0（遺囑訊息） |
+| `…/cmd`（訂閱） | 指令：`ACK`、`CAL`、`STATS`、`GET`、`RESET`、`DEFAULT`、`PROFILE hand/agv`、`SONAR ON/OFF`、`SET`、`REC` |
 
 ---
 
@@ -20,12 +54,40 @@
 
 ---
 
-## 電腦端模擬驗證
+## 驗證狀態
+### 電腦端模擬（30 項測試，全部通過）
 ```bash
 python3 midterm_project/test_midterm_box_monitor.py
 ```
+用假資料驗證邏輯，**不等於實機準確度**。
+
+### Pico 2 W 實機（已實測）
+| 項目 | 結果 |
+| --- | --- |
+| MPU6050 讀取、靜止校準 | 識別碼 0x68，靜止時加速度約 1.04 g、傾斜約 0 至 2° |
+| 取樣率 | 約 48 至 51 Hz；連線瞬間與搬動時偶有漏取樣（80 秒累計漏 38 次） |
+| 搬運流程 | 拿起、搬運、放下、任務完成可走完一輪 |
+| 傾斜警報 | 傾斜約 44° 持續 2 秒升為警報 |
+| 翻覆 | 約 126° 至 136° 判為嚴重警報（延遲約 0.5 秒） |
+| 落地撞擊 | 輕放約 3 cm 高度，記錄撞擊峰值約 4 g |
+| 解除警報 | START 短按可解除傾斜警報 |
+| Wi-Fi 與 MQTT（TLS） | 連線成功，伺服器端可見流量；斷線期間 38 筆事件連線後一次補傳 |
+| OLED | 可顯示狀態（照片可見 CRITICAL／FLIP／NET:ON） |
+
+### 尚未驗證／已知限制
+- **超音波距離**：有讀數，但大部分時間讀不到（-1），未與實際距離對照，可靠度未確認。
+- **規則門檻**（傾斜、搖晃、撞擊等）未針對本組箱子調校；靜止時加速度約 1.04 g（比 1.00 高約 4%），可能影響以加速度大小判斷的門檻。
+- 搬動剛開始時狀態會在「抬起」與「靜止」間抖動，產生多筆很短的搖晃事件。
+- 連線瞬間 Wi-Fi 晶片偶爾卡住，需重新啟動 Wi-Fi 才連得上（原因未查）。
+- MQTT 指令（`SET`、`PROFILE`、`REC` 等）與 MQTT 端的 `ACK`、`dataset.csv` 錄製，實機尚未逐一測試。
+
+---
 
 ## 實機部署至 Pico 2 W
-1. 將 [`secrets.example.py`](secrets.example.py) 複製為 `secrets.py` 並填入 Wi-Fi 帳密與 MQTT 前綴。
-2. 保留板子上既有的 `board_config.py`、`simple.py`、`ssd1306.py`。
-3. 將 `midterm_box_monitor.py` 與 `secrets.py` 上傳至 Pico 2 W 根目錄執行測試。
+1. 將 [`secrets.example.py`](secrets.example.py) 複製為 `secrets.py` 並填入 Wi-Fi 帳密、MQTT 伺服器、帳號密碼與主題前綴。伺服器只開 TLS 時設 `MQTT_SSL = True`、`MQTT_PORT = 8883`。
+2. 保留板子上既有的 `board_config.py`、`simple.py`、`ssd1306.py`（本專案不修改它們）。
+3. 將 `midterm_box_monitor.py` 與 `secrets.py` 上傳至 Pico 2 W 根目錄執行。
+4. 新版 MicroPython 已將 `ussl` 併入 `ssl`；程式啟用 TLS 時會自動補上別名，讓既有的 `simple.py` 可用。
+
+## 儀表板
+在 MQTT 服務的儀表板建立面板，各自訂閱上表主題：連線狀態（`online`，數值）、動作分類（`class_zh`，文字）、警報等級（`alarm`，半圓 0 至 3）、傾斜角（`tilt`，折線 0 至 180°）、動作強度（`motion`，折線）、超音波距離（`dist`，數值）、搬運次數（`task`，數值）、事件紀錄（`event_zh`，記錄）、解除警報（按鈕，對 `cmd` 送 `ACK`）。
