@@ -600,5 +600,19 @@ class TestStatusBlock(unittest.TestCase):
         self.assertIn("搬運", self._block(state="CARRY"))
 
 
+class TestStartButtonShortPress(unittest.TestCase):
+    def _app(self, alarm_level):
+        app = M.BoxMonitorApp.__new__(M.BoxMonitorApp)
+        app.engine = types.SimpleNamespace(alarm_level=alarm_level)
+        return app
+
+    def test_short_press_acks_when_alarm_active(self):
+        self.assertEqual(self._app("ALARM")._short_press_action(), "ack")
+        self.assertEqual(self._app("CRITICAL")._short_press_action(), "ack")
+
+    def test_short_press_sets_knob_threshold_when_no_alarm(self):
+        self.assertEqual(self._app(None)._short_press_action(), "knob")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

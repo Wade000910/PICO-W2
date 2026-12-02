@@ -1593,6 +1593,10 @@ class BoxMonitorApp:
             pass
         self.oled_cost_ms = ticks_diff(ticks_ms(), t0)
 
+    def _short_press_action(self):
+        """START 鍵短按：有警報時當解除鍵，否則照旋鈕調整傾斜門檻。"""
+        return "ack" if self.engine.alarm_level else "knob"
+
     def _check_buttons(self, now):
         self.pot_preview = POT_MIN + self.pot.read_u16() * (POT_MAX - POT_MIN) // 65535
 
@@ -1611,7 +1615,9 @@ class BoxMonitorApp:
             if held >= LONG_PRESS_MS:
                 self.cal_request = "BUTTON"
             elif held > 50:
-                if self.engine.set_param("tilt_th", self.pot_preview, source="KNOB"):
+                if self._short_press_action() == "ack":
+                    self.engine.ack("BUTTON", now=now)
+                elif self.engine.set_param("tilt_th", self.pot_preview, source="KNOB"):
                     self._save_settings()
                     self.config_request = True
         self.last_start_val = v_start
