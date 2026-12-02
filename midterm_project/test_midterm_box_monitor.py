@@ -614,5 +614,29 @@ class TestStartButtonShortPress(unittest.TestCase):
         self.assertEqual(self._app(None)._short_press_action(), "knob")
 
 
+class TestChineseDashboardText(unittest.TestCase):
+    def test_class_labels_translated_and_unknown_kept(self):
+        self.assertEqual(M.class_zh("shake"), "搖晃")
+        self.assertEqual(M.class_zh("still"), "靜止")
+        self.assertEqual(M.class_zh("weird"), "weird")
+
+    def test_event_line_has_time_and_chinese_name(self):
+        line = M.event_zh({"ev": "PICK_UP", "time": "16:42:10", "lvl": "INFO"})
+        self.assertEqual(line, "16:42:10 拿起")
+
+    def test_state_event_shows_transition(self):
+        line = M.event_zh({"ev": "STATE", "frm": "REST", "to": "LIFT", "time": "16:42:10", "lvl": "INFO"})
+        self.assertIn("靜止", line)
+        self.assertIn("抬起", line)
+        self.assertIn("→", line)
+
+    def test_warning_levels_marked(self):
+        self.assertIn("警告", M.event_zh({"ev": "TILT_WARN", "time": "t", "lvl": "WARN"}))
+        self.assertIn("嚴重", M.event_zh({"ev": "FLIP", "time": "t", "lvl": "CRITICAL"}))
+
+    def test_unknown_event_falls_back_to_raw_name(self):
+        self.assertIn("MYSTERY", M.event_zh({"ev": "MYSTERY", "time": "t", "lvl": "INFO"}))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

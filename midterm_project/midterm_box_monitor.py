@@ -68,6 +68,43 @@ _STATE_ZH = {
 }
 
 
+_CLASS_ZH = {"still": "靜止", "carry": "搬運中", "shake": "搖晃", "tilt": "傾斜",
+             "impact": "撞擊", "drop": "掉落"}
+
+_EVENT_ZH = {
+    "ACK": "已解除警報", "ACK_IGNORED": "解除鍵：目前沒有警報",
+    "ACK_REJECTED": "解除被拒絕（需靜止並擺正）", "CAL_FAIL": "校準失敗", "CAL_OK": "校準完成",
+    "CAL_REJECTED": "校準被拒絕", "CARRY_TIMEOUT": "搬運逾時", "CMD_UNKNOWN": "未知指令",
+    "CONFIG": "設定已更新", "DROP_LANDING": "落地撞擊", "HOLD": "保持離地",
+    "NET_OFFLINE": "網路斷線", "NET_ONLINE": "網路連線", "OFFLINE_FLUSH": "補傳斷線期間事件",
+    "PICK_RETURN": "拿起後放回", "PICK_UP": "拿起", "PROFILE": "切換模式",
+    "PROFILE_REJECTED": "模式切換被拒絕", "PUT_DOWN": "放下", "REC_START": "開始錄製",
+    "REC_STOP": "停止錄製", "RESET_COUNT": "計數歸零", "SENSOR_FAULT": "感測器故障",
+    "SENSOR_RECOVER": "感測器恢復", "SET_REJECTED": "設定被拒絕", "SHAKE": "搖晃",
+    "SLIDE": "滑動", "SONAR_MODE": "超音波開關", "STATE": "狀態變化", "STATS": "統計回報",
+    "TASK_ABORT": "任務中止", "TASK_DONE": "任務完成", "TILT_SHORT": "短暫傾斜",
+    "TILT_WARN": "傾斜警告", "TILT": "傾斜警報", "FLIP": "翻覆", "DROP": "掉落",
+    "IMPACT": "撞擊",
+}
+
+_LVL_ZH = {"WARN": "【警告】", "ALARM": "【警報】", "CRITICAL": "【嚴重】"}
+
+
+def class_zh(label):
+    return _CLASS_ZH.get(label, label)
+
+
+def event_zh(data):
+    """把事件字典轉成一行中文，給儀表板顯示。"""
+    ev = data.get("ev", "")
+    if ev == "STATE":
+        text = "狀態：{} → {}".format(_STATE_ZH.get(data.get("frm"), data.get("frm")),
+                                    _STATE_ZH.get(data.get("to"), data.get("to")))
+    else:
+        text = _EVENT_ZH.get(ev, ev)
+    return "{} {}{}".format(data.get("time", ""), _LVL_ZH.get(data.get("lvl"), ""), text)
+
+
 def format_status_block(wifi, mqtt, broker, queue, state, tilt, motion, dist, amag,
                         hz, skip, task, alarm, ts):
     """先列連線狀態，再一行一項列出偵測數據。"""
@@ -1111,6 +1148,8 @@ class BoxMonitorApp:
         self.T_TASK = (self.prefix + "/task").encode()
         self.T_CLASS = (self.prefix + "/class").encode()
         self.T_EVENT = (self.prefix + "/event").encode()
+        self.T_EVENT_ZH = (self.prefix + "/event_zh").encode()
+        self.T_CLASS_ZH = (self.prefix + "/class_zh").encode()
         self.T_CONFIG = (self.prefix + "/config").encode()
         self.T_ONLINE = (self.prefix + "/online").encode()
         self.T_DIST = (self.prefix + "/dist").encode()
@@ -1258,6 +1297,8 @@ class BoxMonitorApp:
         print("[EVENT]", line)
         if not self._pub(self.T_EVENT, line):
             self._store_event(line)
+        else:
+            self._pub(self.T_EVENT_ZH, event_zh(data).encode("utf-8"))
         self.status_dirty = True
 
     def _flush_events(self):
@@ -1347,6 +1388,7 @@ class BoxMonitorApp:
             "time": self._ts(),
         })
         self._pub(self.T_CLASS, payload)
+        self._pub(self.T_CLASS_ZH, class_zh(cls["label"]).encode("utf-8"))
 
     def _record_dataset(self, feats, label):
         need_header = False
