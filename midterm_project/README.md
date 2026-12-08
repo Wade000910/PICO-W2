@@ -9,7 +9,7 @@
 | --- | --- |
 | [`midterm_box_monitor.py`](midterm_box_monitor.py) | 單一主程式（感測、互補濾波、5 階段狀態機、4 級事件分級、規則式 11 特徵分類、MQTT） |
 | [`secrets.example.py`](secrets.example.py) | Wi-Fi 與 MQTT 設定範本（實機使用時複製為 `secrets.py` 上傳至 Pico，`secrets.py` 不進 GitHub） |
-| [`test_midterm_box_monitor.py`](test_midterm_box_monitor.py) | 電腦端模擬與單元測試（30 項，用假資料驗證邏輯） |
+| [`test_midterm_box_monitor.py`](test_midterm_box_monitor.py) | 電腦端模擬與單元測試（34 項，用假資料驗證邏輯） |
 | [`test_records/`](test_records/測試紀錄.md) | 實機測試紀錄（逐項條件、預期、實際、成功次數）與原始輸出 |
 
 ---
@@ -56,7 +56,7 @@
 ---
 
 ## 驗證狀態
-### 電腦端模擬（30 項測試，全部通過）
+### 電腦端模擬（34 項測試，全部通過）
 ```bash
 python3 midterm_project/test_midterm_box_monitor.py
 ```
